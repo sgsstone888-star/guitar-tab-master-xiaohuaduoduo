@@ -1,44 +1,57 @@
-# 扒谱大神-小花朵朵
+# Guitar Tab Master
 
-给刚开始练吉他的人做一份能看懂、能跟上的谱。输入一段录屏、音频或可访问的网页，在 Codex 里分析选段、校对节拍和指法，再从同一份小节数据制作三种材料。
+**A Codex skill by Xiaohua Duoduo · 扒谱大神-小花朵朵**
 
-| 成品 | 怎么用 |
+English · [简体中文](README_CN.md) · [Download for Mac](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/guitar-tab-teaching.zip) · [Release notes](CHANGELOG.md)
+
+Follow both hands as the music plays. Slow down one difficult bar, try it with just a click, then take the printed TAB back to your guitar.
+
+[![Guitar Tab Master showing the fretboard, picking hand, timed TAB and printed score](preview/en.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-en.mp4)
+
+[18-second video · MP4](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-en.mp4) · [Two-bar study · PDF](preview/study-en.pdf)
+
+In the example, listen for the move from G to D. On beat three your thumb moves from string 6 to string 4. The other fingers keep picking 3, 2, 1. The demo uses a synthesized guitar and skips the count-in.
+
+## Install on macOS
+
+**With Codex** — copy this request into a new conversation.
+
+> Please install Guitar Tab Master from https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/tree/main/guitar-tab-teaching. Check my local dependencies and run the bundled English two-bar study. Keep any existing local edits.
+
+**With Finder** — [download the ZIP](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/guitar-tab-teaching.zip), extract it, then double-click `Install.command`. The installer copies the skill to the Codex skills directory. It leaves existing installs alone and downloads no dependencies. If macOS blocks the script, copy the extracted `guitar-tab-teaching` folder to `~/.codex/skills/` manually. To upgrade, back up and move your previous folder outside the skills directory first.
+
+Restart Codex. Attach a recording or provide a link to an accessible performance. Try this prompt.
+
+> Use $guitar-tab-teaching to make a beginner lesson in English. Trim the following song, check two bars of the chorus against my recording, then make the play-along, practice video and printable PDF.
+
+Ask for just the PDF if you prefer. For Chinese lessons, write in Chinese or specify Mandarin instructions. If a link offers only a preview, provide a recording of the version you want to learn.
+
+## What you get
+
+| Output | How to practice |
 | --- | --- |
-| 原声跟弹 MP4 | 先听「五、四、三、二、一」，第 5 秒随音乐起弹。上方看左手按弦，下方看右手拨弦和六线谱。 |
-| 分节跟练 MP4 | 找出不同弹法，先听一小节合成示范，再跟节拍弹一遍。保留有变化的指法和衔接。 |
-| A4 曲谱 PDF | 看歌词上方的和弦图，按六线谱练器乐段，末页查各小节的弹法。两条视频片尾也会逐页展示曲谱。 |
+| Play-along MP4 | A spoken five-second countdown leads into your trimmed recording. The fretboard, picking hand and TAB highlight the current action. |
+| Practice MP4 | Work through distinct patterns in order. Hear one synthesized bar at 60 BPM, then play it yourself to the click. |
+| A4 score | Follow lyric-aligned chord diagrams, instrumental TAB and a picking index. Both full videos end with a chapter for each page. |
 
-## 下载与安装
+**Reading the diagrams.** String 1 sits at the top of TAB and the fretting view. In the front view of the picking hand, the thickest string sits at the top. P is the thumb on strings 6, 5 and 4. I, M and A are the index, middle and ring fingers on strings 3, 2 and 1.
 
-[下载 Skill ZIP](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/guitar-tab-teaching.zip) · [查看使用说明](guitar-tab-teaching/SKILL.md) · [查看两小节练习数据](guitar-tab-teaching/references/example.json)
+## Run the example locally
 
-1. 解压 ZIP，把整个 `guitar-tab-teaching` 文件夹放入 `~/.codex/skills/`。已有同名版本时先备份自己的改动。
-2. 重新启动 Codex，新建对话。显示名是「扒谱大神-小花朵朵」，调用名是 `$guitar-tab-teaching`。
-3. 附上自己的录屏，可以这样说。
+Rendering requires Python 3.10+, FFmpeg with H.264 and AAC, and the Python packages below. The templates use macOS fonts including PingFang or STHeiti, Avenir Next, Georgia and Arial Unicode. The local count-in uses Samantha or Tingting. For silent preparation set `COUNTDOWN_WAV=off`. Other operating systems require font and voice changes.
 
-> 请用 $guitar-tab-teaching 帮我做初学者跟弹版。去掉末尾下一首歌的前奏，先给我核对副歌两小节，再做原声完整版、去重跟练版和完整 PDF。开头要有中文语音倒计时。
-
-只想打印曲谱时，可以说「只生成 PDF」。有参考谱时附上公开下载页，并说明调弦和夹品。若链接只能试听，请提供可以使用的完整录音。
-
-## 本地环境与试跑
-
-当前模板面向 **macOS**。需要 Python 3.10 或以上、FFmpeg（含 libx264 和 AAC）、系统普通话声音 Tingting，以及苹方或华文黑体、Avenir Next、Georgia 和 Arial Unicode 等字体。其他系统需要先适配字体和报数音源。
-
-在解压出的 `guitar-tab-teaching` 目录中运行以下命令。示例是两小节开放和弦练习，无需歌曲录音。
+From the extracted `guitar-tab-teaching` directory, with FFmpeg on PATH, run the following.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/score.py references/example.json practice.pdf
-python scripts/render.py drill references/example.json practice
+python scripts/score.py references/example.en.json study.pdf
+python scripts/render.py drill references/example.en.json practice
 ```
 
-打开 `practice.pdf` 和 `practice/drill.mp4` 即可检查。默认使用 Mac 本地语音。若无法使用语音，可设置 `COUNTDOWN_WAV` 指向自己的五秒录音，或设为 `off` 只看倒计时。更多参数见[数据格式与渲染命令](guitar-tab-teaching/references/format.md)。
+Open `study.pdf` and `practice/drill.mp4`. [See the data format and all rendering commands](guitar-tab-teaching/references/format.md).
 
-## 使用范围
+## Scope
 
-- 这是 Codex 的工作流程和本地渲染脚本。每首歌需要听辨、建立小节数据并校对。仅凭录音无法唯一确定演奏手位，教学简编会有取舍。
-- 当前模板支持标准调弦、4/4 拍、低把位和常见八分音符分解。复杂指弹、特殊调弦、其他拍号需要调整脚本。
-- 右手默认用拇指拨 6、5、4 弦，食指拨 3 弦，中指拨 2 弦，无名指拨 1 弦。左手图与六线谱的第 1 弦在上方，右手正视图的第 6 弦在上方。
-- 下载包只包含 Skill、文档、源码和练习数据。请自备可使用的歌曲、歌词和参考谱。脚本本地渲染，不自动发布作品。
+Codex helps analyze the recording and prepare a timed arrangement. The scripts render that checked arrangement. Fingering from audio can be ambiguous, so review chord changes and timing before sharing a lesson. The included template covers standard tuning, low positions and eighth-note patterns in 4/4. More complex playing needs adaptation. Supply material you can use. The renderer runs locally and does not publish your lessons.

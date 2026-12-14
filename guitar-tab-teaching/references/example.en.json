@@ -1,0 +1,159 @@
+{
+  "language": "en",
+  "title": "Changing Bass Strings",
+  "artist": "Xiaohua Duoduo",
+  "credit": "Xiaohua Duoduo · Two-bar study",
+  "key": "G",
+  "shape": "G",
+  "capo": 0,
+  "bpm": 90,
+  "meter": "4/4",
+  "brand": "Xiaohua Duoduo",
+  "chords": {
+    "Cmaj7": {
+      "frets": [
+        -1,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fingers": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "G": {
+      "frets": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        3
+      ],
+      "fingers": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    "D": {
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        3,
+        2
+      ],
+      "fingers": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        2
+      ]
+    }
+  },
+  "measures": [
+    {
+      "chords": [
+        "Cmaj7",
+        "Cmaj7"
+      ],
+      "strings": [
+        5,
+        3,
+        2,
+        1,
+        5,
+        3,
+        2,
+        1
+      ],
+      "times": [
+        0.0,
+        0.3333333333333333,
+        0.6666666666666666,
+        1.0,
+        1.3333333333333333,
+        1.6666666666666667,
+        2.0,
+        2.3333333333333335
+      ],
+      "captions": [
+        [
+          "Cmaj7 arpeggio",
+          "Start with your thumb on string 5"
+        ]
+      ],
+      "tip": [
+        "Cmaj7 arpeggio",
+        "Start with your thumb on string 5"
+      ]
+    },
+    {
+      "chords": [
+        "G",
+        "D"
+      ],
+      "strings": [
+        6,
+        3,
+        2,
+        1,
+        4,
+        3,
+        2,
+        1
+      ],
+      "times": [
+        2.6666666666666665,
+        3.0,
+        3.3333333333333335,
+        3.6666666666666665,
+        4.0,
+        4.333333333333333,
+        4.666666666666667,
+        5.0
+      ],
+      "captions": [
+        [
+          "G to D",
+          "Beat 3: move your thumb from 6 to 4"
+        ]
+      ],
+      "tip": [
+        "G to D",
+        "Beat 3: move your thumb from 6 to 4"
+      ]
+    }
+  ],
+  "pages": [
+    [
+      {
+        "name": "Intro",
+        "rows": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ]
+      }
+    ]
+  ],
+  "credits": [
+    "Xiaohua Duoduo · Two-bar study"
+  ],
+  "audio_duration": 10.34
+}

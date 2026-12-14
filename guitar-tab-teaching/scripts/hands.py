@@ -1,9 +1,11 @@
+from language import prepare
 import palette as l
 from palette import t,mid,line,box,dot,dull,gold,teal,ink,red,white,end,dark,font,math
 from pathlib import Path
 from PIL import Image, ImageDraw
 import os,sys,json,shutil,functools,collections,subprocess,glob,wave,numpy as np
 book=json.loads(Path(sys.argv[2]).read_text())
+en=prepare(book)
 ff=os.environ.get('FFMPEG') or shutil.which('ffmpeg')
 assert ff,'Set FFMPEG to a local ffmpeg executable'
 meas=book['measures']; N=len(meas);sh=list(book['chords']); bpm=book['bpm']
@@ -11,7 +13,7 @@ assert all(len(m['strings'])==8 for m in meas) and book['meter']=='4/4'
 l.frets=[book['chords'][k]['frets'][::-1] for k in sh]
 l.fingers=[book['chords'][k]['fingers'][::-1] for k in sh]
 assert max(max(v) for v in l.frets)<=3
-rh={1:'无名指',2:'中指',3:'食指',4:'拇指',5:'拇指',6:'拇指'}
+rh={1:'Ring',2:'Middle',3:'Index',4:'Thumb',5:'Thumb',6:'Thumb'} if en else {1:'无名指',2:'中指',3:'食指',4:'拇指',5:'拇指',6:'拇指'}
 groups=[(sec['rows'][0]['start'],sec['name']) for page in book['pages'] for sec in page]
 def chord(b,i):
  name=meas[b-1]['chords'][i//4]
@@ -32,7 +34,7 @@ def credits():
  label(540,575,book['artist'],940,49,gold,'s')
  for j,credit in enumerate(book['credits']):
   label(540,850+112*j,credit,952,43,white,'m')
- mid(540,1440,'吉他教学简编',45,teal,'s')
+ mid(540,1440,'Guitar arrangement' if en else '吉他教学简编',45,teal,'s')
  return l.im
 def label(x,y,s,maxw,fs,col,k='s',center=True):
  while font(fs,k).getlength(s)>maxw and fs>25:fs-=1
@@ -40,14 +42,14 @@ def label(x,y,s,maxw,fs,col,k='s',center=True):
 def flower():
  for a in range(6):
   u=a*math.pi/3
-  dot(806+math.sin(u)*16,75+math.cos(u)*16,9.3,'#f8c982')
- dot(806,75,6,'#452f23')
- t(846,75,book['brand'],39,'#ffdfa6','s')
+  dot(757+math.sin(u)*16,75+math.cos(u)*16,9.3,'#f8c982')
+ dot(757,75,6,'#452f23')
+ label(792,75,book['brand'],232,39,'#ffdfa6','s',False)
 def drawtab(b,i):
  y=1422;left=142;w=108;top=1518
  for j in range(8):
   c,s=event(b,j);xx=left+w*(j+.5)
-  if j==0 or j==4 and c!=chord(b,0):t(left+w*j+12,y,'休止' if all(event(b,k)[1]==-1 for k in range(j,j+4)) else sh[c],36 if s<0 else 39,teal,'s' if s<0 else 'b')
+  if j==0 or j==4 and c!=chord(b,0):t(left+w*j+12,y,('Rest' if en else '休止') if all(event(b,k)[1]==-1 for k in range(j,j+4)) else sh[c],36 if s<0 else 39,teal,'s' if s<0 else 'b')
   if i==j:box(xx-39,y+29,xx+39,top+219,'#503b26',12)
   mid(xx,y+53,'&' if j%2 else str(1+j//2),33,gold if j==i else dull,'a')
  for a in range(6):
@@ -59,7 +61,7 @@ def drawtab(b,i):
   c,s=event(b,j);xx=left+w*(j+.5)
   if s<0:
    box(xx-31,top+79,xx+31,top+132,dark,7)
-   mid(xx,top+105,'停' if s==-1 else '延',32,gold if i==j else dull,'s')
+   mid(xx,top+105,('R' if en else '停') if s==-1 else ('—' if en else '延'),32,gold if i==j else dull,'s')
    continue
   for a in ([s] if s else [a for a in range(6,0,-1) if l.frets[c][a-1]>=0]):
    yy=top+9+(a-1)*39
@@ -168,13 +170,13 @@ def panel(s,phase,rest):
   stroke([(x0-10,yy+2*dy),(x0,yy+12*dy),(x0+10,yy+2*dy)],col,4)
  return q.resize((W,H),Image.Resampling.LANCZOS)
 def board(c,s):
- for f,x in enumerate([174,348,613,880]):mid(x,672,'空弦' if f==0 else str(f)+' 品',29,dull)
+ for f,x in enumerate([174,348,613,880]):mid(x,672,('Open' if en else '空弦') if f==0 else (f'Fret {f}' if en else str(f)+' 品'),29,dull)
  box(220,704,1024,987,'#302a26',8)
  for x in [220,485,753,1010]:line(x,704,x,987,white if x==220 else '#8b8075',11 if x==220 else 4)
  for a in range(6):
   yy=728+a*47; f=l.frets[c][a]; active=a+1==s or s==0 and f>=0
   cc=gold if active else dull
-  t(55,yy,f'{a+1} 弦',31,cc,'s')
+  t(55,yy,f'S{a+1}' if en else f'{a+1} 弦',31,cc,'s')
   line(225,yy,1024,yy,cc if active else '#a79e94',6 if active else 1+a)
   if f==-1:mid(174,yy,'×',39,dull,'b');continue
   xx=[174,420,686,936][f]
@@ -193,34 +195,43 @@ def info(b,i,mode,count=0):
  unit,refs=lookup[b]
  sec=[v for k,v in groups if b>=k][-1]
  l.im=l.base.copy();l.D=ImageDraw.Draw(l.im)
- t(55,74,(f'分节跟练    {unit:02d} / {len(order)}' if practice else '原声跟弹    /    '+sec),36,gold,'s');flower()
+ if practice: title=('Practice' if en else '分节跟练')+f'   {unit:02d} / {len(order)}'
+ else: title=('Play along   /   ' if en else '原声跟弹    /    ')+sec
+ label(55,74,title,348 if practice else 655,36,gold,'s',False)
+ flower()
  if practice:
   stage={'intro':'准备','demo':'听示范','solo':'你来弹','ready':'预备拍'}[mode]
+  if en:stage={'intro':'Get ready','demo':'Listen','solo':'Your turn','ready':'Count in'}[mode]
   box(422,40,651,107,teal if mode=='solo' else gold if mode=='demo' else '#604333',17)
   mid(536,73,stage,40,ink if mode in ('demo','solo') else white,'s')
  line(55,118,1025,118,'#71533a')
  label(51,178,book['title'],672,62,white,'s',False)
- end(1022,175,('变调夹第 '+str(book['capo'])+' 品' if book['capo'] else '不夹变调夹'),35,teal,'s')
+ end(1022,175,(('Capo '+str(book['capo']) if book['capo'] else 'No capo') if en else ('变调夹第 '+str(book['capo'])+' 品' if book['capo'] else '不夹变调夹')),35,teal,'s')
  if practice:
-  t(56,251,'原曲第 '+str(b)+' 小节   ·   '+sec,34,dull,'s')
-  end(1022,251,'同一弹法出现 '+str(len(refs))+' 次',32,teal,'s')
+  label(56,251,(f'Bar {b}   ·   ' if en else f'原曲第 {b} 小节   ·   ')+sec,565,34,dull,'s',False)
+  end(1022,251,(f'Used {len(refs)} times' if len(refs)>1 else 'Used once') if en else '同一弹法出现 '+str(len(refs))+' 次',32,teal,'s')
   a,z=tips[b]
  else:
-  label(56,251,book['artist'],570,35,dull,'s',False);end(1022,251,f'第 {b} 小节   ·   {bpm} BPM',32,dull,'s')
+  label(56,251,book['artist'],570,35,dull,'s',False);end(1022,251,f'Bar {b}   ·   {bpm} BPM' if en else f'第 {b} 小节   ·   {bpm} BPM',32,dull,'s')
   a,z=caption(b,i)
  if count>0 and count<=5 and mode in ('full','intro'):
   if practice:a=f'{len(order)} 种弹法，每种只学一次';z='先听合成示范，再跟着节拍自己弹一遍'
   else:a='先按好 '+sh[c];z='标准调弦，等倒计时结束再弹'
+  if en:
+   if practice:a='One bar at a time';z='Listen first, then play with the clicks'
+   else:a='Get ready for '+sh[c];z='Standard tuning · Start after the count'
  label(540,333,a,974,47,white,'a' if a.isascii() or '’' in a else 's')
  label(540,393,z,957,36,dull,'m')
  box(55,447,1025,586,'#f8ebd1',21)
- t(81,482,'左手准备' if s<0 else '左手指型',30,red,'s')
+ t(81,482,'Chord shape' if en else '左手准备' if s<0 else '左手指型',30,red,'s')
  t(79,542,sh[c],54,ink,'b')
  line(335,467,335,566,'#cebda3')
  if count:
   dot(420,516,56,red);mid(420,514,count,78,white,'b')
-  t(513,489,'倒计时' if mode!='ready' else '预备拍',35,red,'s')
-  t(514,542,('准备轻扫' if event(b,0)[1]==0 else '从休止开始' if event(b,0)[1]<0 else '准备拨 '+str(event(b,0)[1])+' 弦'),42,ink,'s')
+  t(513,489,'Count in' if en else '倒计时' if mode!='ready' else '预备拍',35,red,'s')
+  first=event(b,0)[1]
+  if en:t(514,542,'Light strum' if first==0 else 'Start with a rest' if first<0 else f'Start on string {first}',42,ink,'s')
+  else:t(514,542,('准备轻扫' if event(b,0)[1]==0 else '从休止开始' if event(b,0)[1]<0 else '准备拨 '+str(event(b,0)[1])+' 弦'),42,ink,'s')
  else:
   if s>0:
    f=l.frets[c][s-1];h=l.fingers[c][s-1]
@@ -229,19 +240,31 @@ def info(b,i,mode,count=0):
   elif s==-2:verb='保持延音';sub='按住不动'
   elif s==0:verb='拇指轻扫';sub=str(pats[c][0])+' 弦到 1 弦'
   else:verb='停一下';sub='轻触止音'
-  t(367,482,'右手动作',30,red,'s');t(367,542,verb,47,ink,'s')
-  end(990,482,'左手提示',30,red,'s');end(990,542,sub,41,ink,'s')
- t(55,622,'左手按弦',37,white,'s');end(1024,622,'1 食指    2 中指    3 无名指    4 小指',31,teal)
+  if en:
+   if s>0:
+    verb=f'{rh[s]} · S{s}'
+    finger=['Open','Index','Middle','Ring','Pinky'][h]
+    sub=f'{finger} · fret {f}' if f else 'Open string'
+   elif s==-2:verb='Let ring';sub='Hold shape'
+   elif s==0:verb='Thumb strum';sub='Hold shape'
+   else:verb='Rest';sub='Mute strings'
+  t(367,482,'Right hand' if en else '右手动作',30,red,'s')
+  label(367,542,verb,299,47,ink,'s',False)
+  end(990,482,'Left hand' if en else '左手提示',30,red,'s')
+  fs=41
+  while font(fs,'s').getlength(sub)>303 and fs>24:fs-=1
+  end(990,542,sub,fs,ink,'s')
+ t(55,622,'Fretting hand' if en else '左手按弦',37,white,'s');end(1024,622,'1 Index    2 Middle    3 Ring    4 Pinky' if en else '1 食指    2 中指    3 无名指    4 小指',31,teal)
  board(c,s)
- t(55,1040,'右手拨弦',37,white,'s');end(1024,1040,'正面看琴身  ·  6 弦最粗，在上方',30,dull)
+ t(55,1040,'Picking hand' if en else '右手拨弦',37,white,'s');end(1024,1040,'Front view   ·   String 6 on top' if en else '正面看琴身  ·  6 弦最粗，在上方',30,dull)
  l.im.paste(panel(s,0,rest),(56,1080))
  for j,(a,name,st) in enumerate([('P','拇指','4–6'),('I','食指','3'),('M','中指','2'),('A','无名指','1')]):
   yy=1118+j*76;hit=code[s]==a
   if hit:box(720,yy-34,1024,yy+34,pal[a],12)
   dot(760,yy,23,dark if hit else '#332e28')
   mid(760,yy,a,31,pal[a],'b')
-  t(801,yy,name,31,dark if hit else white,'s')
-  end(1007,yy,('扫' if s==0 else str(s) if hit else st)+' 弦',28,dark if hit else dull,'m')
+  t(799,yy,rh[[6,3,2,1][j]] if en else name,29 if en else 31,dark if hit else white,'s')
+  end(1007,yy,('All' if s==0 and hit else 'S'+(str(s) if hit else st)) if en else ('扫' if s==0 and hit else str(s) if hit else st)+' 弦',28,dark if hit else dull,'m')
  drawtab(b,-1 if prep else i)
  for j in range(8):
   cs,ss=event(b,j);p=code[ss]
@@ -259,5 +282,16 @@ def info(b,i,mode,count=0):
    nc,ns=event(b,4) if i<4 else event(b+1,0)
    q='准备停手' if ns<0 else ('保持 ' if nc==c else '准备换 ')+sh[nc]+'  ·  '+(str(ns)+' 弦起' if ns else '轻扫')
   if count:q='第 5 秒开始'
+ if en:
+  if practice:
+   a={'intro':'Slow practice','demo':'Listen   ·   60 BPM','solo':'Play   ·   60 BPM','ready':'Ready   ·   60 BPM'}[mode]
+   if mode=='demo':q='Next round: clicks only'
+   elif mode=='solo':q='Next: '+sh[chord(order[unit],0)] if unit<len(order) else 'Last pattern'
+   else:q='Two notes per beat' if min(meas[b-1]['strings'])>0 else ('Strum once' if event(b,0)[1]==0 else 'Watch the rests')
+  else:
+   a='TAB numbers = frets'
+   if count:q='Start at 5 seconds'
+   elif b==N and i>=4:q='Finish'
+   else:q='Rest ahead' if ns<0 else ('Hold ' if nc==c else 'Next: ')+sh[nc]+('   ·   S'+str(ns) if ns else '   ·   Strum')
  t(55,1860,a,31,teal,'s');end(1024,1860,q,34,gold,'s')
  return l.im,s,rest

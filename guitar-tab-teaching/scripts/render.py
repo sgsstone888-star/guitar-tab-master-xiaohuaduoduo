@@ -17,14 +17,14 @@ if pr:
  for j in range(5):cu(j,1,0,'intro',5-j)
  for n,b in enumerate(order):
   st=5+n*10
-  chapters.append((0 if n==0 else st-2,'%02d · 第%d小节 · '%(n+1,b)+tips[b][0]))
+  chapters.append((0 if n==0 else st-2,('%02d · Bar %d · ' if en else '%02d · 第%d小节 · ')%(n+1,b)+tips[b][0]))
   if n:
    for j in range(2):cu(st-2+j,b,0,'ready',2-j)
   for r in range(2):
    for i in range(8):cu(st+r*4+i/2,b,i,'solo' if r else 'demo')
  cu(dur-4,N,7,'credits')
 else:
- chapters=[(0 if b==1 else timing(b,0),name+' · 第 '+str(b)+' 小节') for b,name in groups]
+ chapters=[(0 if b==1 else timing(b,0),name+(f' · Bar {b}' if en else f' · 第 {b} 小节')) for b,name in groups]
  for j in range(5):cu(j,1,0,'full',5-j)
  for b in range(1,N+1):
   for i in range(8):
@@ -82,8 +82,8 @@ def audio():
  with wave.open(str(base/'coach.wav'),'wb') as w:
   w.setparams((1,2,sr,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes())
 if pr:audio()
-cmd=[ff,'-v','error','-y','-f','rawvideo','-pixel_format','yuvj420p','-video_size','1080x1920','-framerate','30','-i','pipe:0','-i',str(base/'coach.wav') if pr else sys.argv[4],'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-metadata','title='+book['title']+' · '+book['brand']+' · '+('分节跟练' if pr else '双手原声跟弹'),'-metadata','artist='+book['artist'],'-c:v','libx264','-pix_fmt','yuvj420p','-colorspace','smpte170m','-color_range','pc','-crf','19','-threads','5','-preset','veryfast','-g','150','-c:a','aac','-b:a','160k','-af','anull' if pr else 'volume=-5.4dB','-movflags','+faststart',str(dst)]
-count = resolve_countdown(base, ff)
+cmd=[ff,'-v','error','-y','-f','rawvideo','-pixel_format','yuvj420p','-video_size','1080x1920','-framerate','30','-i','pipe:0','-i',str(base/'coach.wav') if pr else sys.argv[4],'-f','ffmetadata','-i',str(meta),'-map','0:v','-map','1:a','-map_chapters','2','-metadata','title='+book['title']+' · '+book['brand']+' · '+(('Practice' if pr else 'Play along') if en else ('分节跟练' if pr else '双手原声跟弹')),'-metadata','artist='+book['artist'],'-c:v','libx264','-pix_fmt','yuvj420p','-colorspace','smpte170m','-color_range','pc','-crf','19','-threads','5','-preset','veryfast','-g','150','-c:a','aac','-b:a','160k','-af','anull' if pr else 'volume=-5.4dB','-movflags','+faststart',str(dst)]
+count = resolve_countdown(base, ff, 'en' if en else 'zh')
 if count is not None:
  # Replace only the existing five seconds of lead-in. Keep the source clock unchanged.
  at = cmd.index('-map')
@@ -100,9 +100,9 @@ for idx,(tick,b,i,mode,count) in enumerate(cues):
   im=credits()
   if pr:
    l.D.rectangle((0,1450,1080,1920),fill='#191918')
-   mid(540,1540,f'{len(order)} 种弹法练完了',52,teal,'s')
-   mid(540,1660,'回到原声版，试着连起来弹',43,white,'s')
-   mid(540,1800,'分节跟练   /   合成示范音与节拍',34,dull,'s')
+   mid(540,1540,'Practice complete' if en else f'{len(order)} 种弹法练完了',52,teal,'s')
+   mid(540,1660,'Now play along with the recording' if en else '回到原声版，试着连起来弹',43,white,'s')
+   mid(540,1800,'Practice   /   Synth guitar and metronome' if en else '分节跟练   /   合成示范音与节拍',34,dull,'s')
   s=-3;rest=5
  else:im,s,rest=info(b,i,mode,count)
 
