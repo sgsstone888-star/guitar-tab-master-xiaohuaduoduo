@@ -1,5 +1,11 @@
 # Release notes · 版本记录
 
+## v1.1.1
+
+The 18-second previews keep the original covers. Read the highlighted TAB first, then follow both hands and practice with the click. The skill package is unchanged.
+
+两条 18 秒演示保留原封面，先看逐音高亮的六线谱，再看双手配合，最后跟节拍自己弹。安装包保持不变。
+
 ## v1.1.0
 
 - English and Simplified Chinese guides, lesson graphics, chapter names, printable scores and spoken countdowns.

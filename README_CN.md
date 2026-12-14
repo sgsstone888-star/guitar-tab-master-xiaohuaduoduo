@@ -4,7 +4,7 @@
 
 [English](README.md) · 简体中文 · [下载 Mac 安装包](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/guitar-tab-teaching.zip) · [版本记录](CHANGELOG.md)
 
-上面看左手按哪里，下面看右手拨哪根弦。跟不上时，把那一小节单独拿出来，先听一遍，再跟节拍自己弹。
+先看一小节六线谱，再跟着音乐看双手怎么配合。上方看左手按哪里，下方看右手拨哪根弦。听完慢速示范，再跟节拍自己弹一遍。
 
 [![双手跟弹、单小节慢练与 PDF 曲谱示例画面](preview/zh.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-zh.mp4)
 

@@ -4,7 +4,7 @@
 
 English · [简体中文](README_CN.md) · [Download for Mac](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/guitar-tab-teaching.zip) · [Release notes](CHANGELOG.md)
 
-Follow both hands as the music plays. Slow down one difficult bar, try it with just a click, then take the printed TAB back to your guitar.
+Read the TAB for one bar, then watch both hands play it in context. Listen to a slow demonstration and try it yourself with just the click.
 
 [![Guitar Tab Master showing the fretboard, picking hand, timed TAB and printed score](preview/en.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-en.mp4)
 
