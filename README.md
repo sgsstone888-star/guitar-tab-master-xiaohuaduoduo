@@ -6,9 +6,11 @@ English · [简体中文](README_CN.md) · [Download for Mac](https://github.com
 
 Read the TAB for one bar, then watch both hands play it in context. Listen to a slow demonstration and try it yourself with just the click.
 
-[![Guitar Tab Master showing the fretboard, picking hand, timed TAB and printed score](preview/en.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.1.2/demo-en.mp4)
+**New in v1.2.0**　The neck points right in the front view. Follow the ring on the moving fingertip and the matching string highlight. The hand is an animation. Keep the bundled WebP poses with the scripts when upgrading.
 
-[18-second demo · Full-page TAB opening](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.1.2/demo-en.mp4) · [Two-bar study · PDF](preview/study-en.pdf)
+[![Guitar Tab Master showing the fretboard, picking hand, timed TAB and printed score](preview/en.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.2.0/demo-en.mp4)
+
+[18-second demo · Full-page TAB opening](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.2.0/demo-en.mp4) · [Two-bar study · PDF](preview/study-en.pdf)
 
 In the example, listen for the move from G to D. On beat three your thumb moves from string 6 to string 4. The other fingers keep picking 3, 2, 1. The demo uses a synthesized guitar and skips the count-in.
 

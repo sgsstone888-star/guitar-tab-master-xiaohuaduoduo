@@ -82,93 +82,12 @@ tips={b:meas[b-1]['tip'] for b in order}
 pal={'P':'#ffbf62','I':'#81dfba','M':'#83c6ff','A':'#ff9579'}
 code={1:'A',2:'M',3:'I',4:'P',5:'P',6:'P',0:'P',-1:'',-2:'',-3:''}
 # Right hand seen from in front of the instrument; tab stays treble-first.
-@functools.lru_cache(None)
-def panel(s,phase,rest):
- W,H=638,304
- k=2
- q=Image.new('RGB',(W*k,H*k),'#211e1b');d=ImageDraw.Draw(q)
- def pts(seq):return [(round(x*k),round(y*k)) for x,y in seq]
- def circ(x,y,r,fill):d.ellipse(((x-r)*k,(y-r)*k,(x+r)*k,(y+r)*k),fill=fill)
- def stroke(seq,col,w):d.line(pts(seq),fill=col,width=round(w*k),joint='curve')
- def tube(seq,col,w):
-  stroke(seq,col,w)
-  for x,y in seq:circ(x,y,w/2,col)
- def curve(a,b,c,e):
-  return [tuple(sum(w*v for w,v in zip([(1-j/14)**3,3*(1-j/14)**2*j/14,3*(1-j/14)*(j/14)**2,(j/14)**3],vs)) for vs in zip(a,b,c,e)) for j in range(15)]
- def letter(x,y,v,col,sz=29):d.text((x*k,y*k),v,font=font(sz*k,'b'),anchor='mm',fill=col)
- for j in range(H):
-  e=.4+.6*(1-abs(j-140)/180)+.06*math.sin(j*.7)+.04*math.sin(j*.23)
-  stroke([(53,j),(W,j)],tuple(int(a*e) for a in [93,60,38]),1)
- for r,f in [(153,'#221910'),(151,'#bc8f5e'),(149,'#3e2a1b'),(144,'#cc9f71'),(141,'#37281b'),(134,'#b99061'),(131,'#291d16'),(125,'#0e1011')]:circ(275,152,r,f)
- y=lambda a:34+(6-a)*47
- ph=phase/12
- pull=math.sin(min(1,ph*1.55)*math.pi)**1.35
- col=pal.get(code[s],dull)
- for a in range(1,7):
-  yy=y(a);active=a==s or (s==0 and a<=rest)
-  vib=(math.sin(ph*math.pi*6)*6*(1-ph)) if active else 0
-  stroke([(55,yy),(264,yy+vib),(W,yy)],col if active else '#c1b39b',6 if active else .6+a*.64)
-  if active:circ(25,yy,20,col)
-  letter(25,yy,str(a),dark if active else dull,28)
- # A face-on view of a right-handed player. The wrist is above
- # the strings. The thumb is on the neck side of the index finger.
- skin='#edb589';edge='#673b28';shade='#bc7655';lit='#ffd2ac'
- def tapered(seq,a,b,col):
-  for j,(x,y0) in enumerate(seq):
-   rr=(a+(b-a)*j/(len(seq)-1))/2;circ(x,y0,rr,col)
- def limb(path,w1,w2):
-  tapered(path,w1+5,w2+5,edge)
-  tapered(path,w1,w2,shade)
-  tapered([(a+2,b-2) for a,b in path],w1-7,w2-6,skin)
- def outline(segments):
-  path=[]
-  for seg in segments:path.extend(curve(*seg))
-  return path
- # The little finger curls clear of the sounding strings.
- limb(curve((146,132),(112,166),(116,189),(143,211)),45,34)
- stroke(curve((119,188),(124,183),(135,181),(139,182)),shade,2)
- targets={}
- for L,x0,y0,knx,kny,a in [('A',211,269,200,144,1),('M',283,222,267,102,2),('I',354,175,329,56,3)]:
-  amt=pull if code[s]==L else 0
-  tx=x0+amt*10;ty=y(a)-amt*19
-  path=curve((knx,kny),(knx+28,kny+32),(tx+13+amt*10,ty-23),(tx,ty))
-  limb(path,61,41)
-  # Crease across the middle knuckle.
-  xx,yy=path[7]
-  stroke(curve((xx-15,yy+1),(xx-9,yy-2),(xx+9,yy-1),(xx+16,yy+3)),shade,1.6)
-  targets[L]=(tx,ty)
- ty=y(rest)+(pull*15 if s in (4,5,6) else 0)
- if s==0:ty=y(rest)+min(1,ph*1.7)*(y(1)-y(rest))
- tx=476-(abs(ty-67)*.23)
- targets['P']=(tx,ty)
- path=curve((310,37),(382,43+(ty-68)*.47),(410,ty-16),(tx,ty))
- limb(path,84,48)
- # Hand silhouette. The back of the hand faces the viewer.
- palm=outline([((84,-16),(119,50),(92,117),(127,148)),
- ((127,148),(150,154),(171,155),(190,159)),
- ((190,159),(224,171),(237,131),(260,126)),
- ((260,126),(288,133),(302,75),(321,82)),
- ((321,82),(354,91),(357,79),(372,54)),
- ((372,54),(359,20),(322,4),(288,-16))])
- d.polygon(pts(palm),fill=skin)
- stroke(palm[:16],edge,2)
- for x0,y0 in [(147,128),(203,142),(266,97),(325,54)]:
-  stroke(curve((x0-15,y0-4),(x0-6,y0-14),(x0+8,y0-14),(x0+14,y0-8)),shade,2)
-  stroke(curve((x0-8,y0-20),(x0-17,y0-36),(x0-25,y0-59),(x0-36,y0-68)),lit,3)
- # Dots are centred on the exact contact points, not on neighbouring joints.
- for L,(tx,ty) in targets.items():
-  hit=code[s]==L
-  circ(tx,ty,25 if hit else 20,'#2c211d')
-  if hit:circ(tx,ty,22,pal[L])
-  letter(tx,ty,L,dark if hit else pal[L],29)
- if s>=0:
-  # Direction on the front of the guitar: thumb down, fingers upwards.
-  x0=575;dy=1 if s==0 or s>=4 else -1
-  yy=max(36,min(268,targets[code[s]][1]))
-  circ(x0,yy,23,'#231f1a')
-  stroke([(x0,yy-13*dy),(x0,yy+12*dy)],col,4)
-  stroke([(x0-10,yy+2*dy),(x0,yy+12*dy),(x0+10,yy+2*dy)],col,4)
- return q.resize((W,H),Image.Resampling.LANCZOS)
+from picking import playing
+@functools.lru_cache(350)
+def panel(s,phase,rest,next_r=None):
+ q=playing(s,phase,rest,next_r).copy()
+ ImageDraw.Draw(q).text((535,35),'Neck' if en else '琴颈',fill='#ffdea3',font=font(26,'s'),anchor='mm')
+ return q
 def board(c,s):
  for f,x in enumerate([174,348,613,880]):mid(x,672,('Open' if en else '空弦') if f==0 else (f'Fret {f}' if en else str(f)+' 品'),29,dull)
  box(220,704,1024,987,'#302a26',8)
@@ -256,7 +175,7 @@ def info(b,i,mode,count=0):
   end(990,542,sub,fs,ink,'s')
  t(55,622,'Fretting hand' if en else '左手按弦',37,white,'s');end(1024,622,'1 Index    2 Middle    3 Ring    4 Pinky' if en else '1 食指    2 中指    3 无名指    4 小指',31,teal)
  board(c,s)
- t(55,1040,'Picking hand' if en else '右手拨弦',37,white,'s');end(1024,1040,'Front view   ·   String 6 on top' if en else '正面看琴身  ·  6 弦最粗，在上方',30,dull)
+ t(55,1040,'Picking hand' if en else '右手拨弦',37,white,'s');end(1024,1040,'Front view   ·   String 6 on top' if en else '正面视角  ·  6 弦在上  ·  彩圈标出拨弦手指',30,dull)
  l.im.paste(panel(s,0,rest),(56,1080))
  for j,(a,name,st) in enumerate([('P','拇指','4–6'),('I','食指','3'),('M','中指','2'),('A','无名指','1')]):
   yy=1118+j*76;hit=code[s]==a

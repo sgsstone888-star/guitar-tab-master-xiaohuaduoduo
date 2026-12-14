@@ -1,5 +1,15 @@
 # Release notes · 版本记录
 
+## v1.2.0
+
+- A new illustrated right hand shows the wrist, knuckles and fingertip motion. A neck marker identifies the front view. The ring tracks the active fingertip and the line highlights the string.
+- Updated both 18-second previews. The score opens the video and the original poster stays embedded separately.
+- Upgrade the skill to get the new renderer. Existing arrangements still work. Back up your previous folder before installing. The installer leaves any existing copy untouched.
+
+- 新版右手示意图补全手腕和关节动作，标出琴颈方向，彩圈跟着拨弦指尖移动，亮线指示当前琴弦。
+- 中英文 18 秒预览保留原封面和六线谱开场。
+- 旧谱可以继续使用。请先备份旧版并移出 skills 目录，再安装新版。安装程序会保留已有的同名目录。
+
 ## v1.1.2
 
 The first playback frame now shows the full first page of guitar TAB. The original cover is embedded as separate poster artwork. The 18-second demos zoom into bar 2 before the two-hand play-along. No reinstall needed.

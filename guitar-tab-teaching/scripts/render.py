@@ -42,8 +42,8 @@ def yuv(im):
  y,cb,cr=im.convert('YCbCr').split()
  return (y.tobytes(),cb.resize((im.width//2,im.height//2),Image.Resampling.BOX).tobytes(),cr.resize((im.width//2,im.height//2),Image.Resampling.BOX).tobytes())
 @functools.lru_cache(None)
-def pane(s,ph,r):
- return yuv(panel(s,ph,r))
+def pane(s,ph,r,next_r):
+ return yuv(panel(s,ph,r,next_r))
 def audio():
  sr=44100
  a=np.zeros(frames*sr//30)
@@ -112,8 +112,12 @@ for idx,(tick,b,i,mode,count) in enumerate(cues):
   for fr in range(tick,nt):proc.stdin.write(raw)
  else:
   arr=[np.frombuffer(byte,dtype='u1').reshape(-1,1080 if j==0 else 540).copy() for j,byte in enumerate(planes)]
+  next_r=None
+  if idx+1<len(cues):
+   _,bb,ii,mm,cc=cues[idx+1]
+   if mm!='credits' and not cc and event(bb,ii)[1]>=4:next_r=event(bb,ii)[1]
   for fr in range(tick,nt):
-   p=pane(s,round((fr-tick)*12/max(1,nt-tick-1)),rest)
+   p=pane(s,round((fr-tick)*12/max(1,nt-tick-1)),rest,next_r)
    for j,plane in enumerate(arr):
     d=1 if j==0 else 2
     plane[1080//d:1384//d,56//d:694//d]=np.frombuffer(p[j],dtype='u1').reshape(-1,638//d)
