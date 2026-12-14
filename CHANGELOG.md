@@ -1,5 +1,11 @@
 # Release notes · 版本记录
 
+## v1.1.2
+
+The first playback frame now shows the full first page of guitar TAB. The original cover is embedded as separate poster artwork. The 18-second demos zoom into bar 2 before the two-hand play-along. No reinstall needed.
+
+从第 0 秒开始展示整页六线谱，接着放大第 2 小节，再进入双手跟弹。原封面作为独立封面图嵌入，安装包不变。
+
 ## v1.1.1
 
 The 18-second previews keep the original covers. Read the highlighted TAB first, then follow both hands and practice with the click. The skill package is unchanged.

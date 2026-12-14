@@ -6,9 +6,9 @@
 
 先看一小节六线谱，再跟着音乐看双手怎么配合。上方看左手按哪里，下方看右手拨哪根弦。听完慢速示范，再跟节拍自己弹一遍。
 
-[![双手跟弹、单小节慢练与 PDF 曲谱示例画面](preview/zh.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-zh.mp4)
+[![双手跟弹、单小节慢练与 PDF 曲谱示例画面](preview/zh.png)](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.1.2/demo-zh.mp4)
 
-[18 秒中文演示 · MP4](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/latest/download/demo-zh.mp4) · [两小节练习谱 · PDF](preview/study-zh.pdf)
+[18 秒中文演示 · 整页六线谱开场](https://github.com/sgsstone888-star/guitar-tab-master-xiaohuaduoduo/releases/download/v1.1.2/demo-zh.mp4) · [两小节练习谱 · PDF](preview/study-zh.pdf)
 
 试试示例里的 G 转 D。第 3 拍，拇指从 6 弦换到 4 弦，其余三根手指继续弹 3、2、1 弦。短片使用合成吉他音，省略了正式教学的五秒准备时间。
 
