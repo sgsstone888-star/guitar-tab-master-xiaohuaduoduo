@@ -1,0 +1,5 @@
+interface:
+  display_name: "扒谱大神-小花朵朵"
+  short_description: "吉他双手原声跟弹、语音倒计时、分节陪练与歌词和弦 PDF"
+  default_prompt: "请用 $guitar-tab-teaching（扒谱大神-小花朵朵）制作带语音倒计时的双手原声跟弹版、分节跟练版和完整 PDF，两个片尾均展示整份曲谱。"
+  brand_color: "#BC4741"
